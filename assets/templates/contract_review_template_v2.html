@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>合同审查报告 · 综合税务代理服务合同（022702）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+    background:#f5f7fa; color:#1a2a3a; line-height:1.7; padding:0;
+  }
+
+  /* ===== 顶部横幅 ===== */
+  .top-banner {
+    background:linear-gradient(135deg,#1a5fa8 0%,#2978d4 50%,#1a5fa8 100%);
+    border-bottom:1px solid #e0e8f0;
+    padding:20px 40px 16px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .top-banner h1 { font-size:20px; font-weight:600; color:#ffffff; letter-spacing:1px; }
+  .top-banner .tag {
+    display:inline-block; background:rgba(255,255,255,0.2); color:#ffffff;
+    font-size:11px; padding:3px 10px; border-radius:3px; margin-left:12px;
+    vertical-align:middle; border:1px solid rgba(255,255,255,0.3);
+  }
+  .top-banner .meta { font-size:12px; color:#d0e4f8; margin-top:4px; }
+  .top-banner .status-badge {
+    background:rgba(255,255,255,0.2); color:#ffffff; border:1px solid rgba(255,255,255,0.3);
+    padding:6px 16px; border-radius:20px; font-size:12px; font-weight:600;
+  }
+  .top-banner .status-badge.warn {
+    background:rgba(255,255,255,0.25); color:#fff3cd; border:1px solid rgba(255,255,255,0.3);
+  }
+
+  /* ===== 主体 ===== */
+  .main-wrap { max-width:1280px; margin:0 auto; padding:20px 32px 70px; }
+
+  /* ===== 一眼结论区域 ===== */
+  .conclusion-box {
+    background:linear-gradient(135deg,#f5f8fc 0%,#e8f1fc 100%);
+    border:1px solid #c0d8f0; border-left:4px solid #1a5fa8;
+    border-radius:8px; padding:18px 24px; margin-bottom:16px;
+  }
+  .conclusion-box h2 { font-size:14px; color:#1a5fa8; margin-bottom:14px; }
+  .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .kpi-grid .kpi-card { margin-bottom:0; }
+  .kpi-grid .kpi-wide { grid-column:1 / -1; }
+
+  /* ===== KPI 卡片 ===== */
+  .kpi-card {
+    background:#ffffff; border:1px solid #e0e8f0; border-radius:8px;
+    padding:16px 16px 14px; position:relative; overflow:hidden;
+  }
+  .kpi-card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; }
+  .kpi-card.c1::before { background:#3bade3; }
+  .kpi-card.c2::before { background:#e35353; }
+  .kpi-card.c3::before { background:#5ecba0; }
+  .kpi-card.c4::before { background:#f0c040; }
+  .kpi-card.c5::before { background:#a855f7; }
+  .kpi-label { font-size:11px; color:#5a7a9a; margin-bottom:5px; letter-spacing:0.3px; }
+  .kpi-value { font-size:21px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .kpi-card.c1 .kpi-value { color:#1a5fa8; }
+  .kpi-card.c2 .kpi-value { color:#c44; }
+  .kpi-card.c3 .kpi-value { color:#1a8a4a; }
+  .kpi-card.c4 .kpi-value { color:#d4881a; }
+  .kpi-card.c5 .kpi-value { color:#8b2fc9; }
+  .kpi-sub { font-size:11px; color:#6a8a9a; margin-top:3px; }
+  .kpi-wan { font-size:10px; color:#6a8a9a; font-weight:400; }
+  .kpi-break { margin-top:8px; border-top:1px solid #e0e8f0; padding-top:7px; }
+  .kpi-break-row { display:flex; justify-content:space-between; font-size:11px; color:#5a6a7a; line-height:1.7; }
+  .kpi-break-row .b-val { color:#4a5a6a; font-variant-numeric:tabular-nums; }
+
+  /* ===== 板块 ===== */
+  .section { background:#ffffff; border:1px solid #e0e8f0; border-radius:8px; margin-bottom:20px; overflow:hidden; }
+  .section-header {
+    background:#f8fafc; padding:11px 20px;
+    border-bottom:1px solid #e0e8f0;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .section-header h2 { font-size:14px; color:#1a5fa8; font-weight:600; margin:0; }
+  .section-header .badge {
+    font-size:11px; padding:2px 8px; border-radius:3px;
+    background:#e8f1fc; color:#5a7a9a; border:1px solid #c0d8f0;
+  }
+  .section-body { padding:16px 20px; }
+
+  /* ===== 表格 ===== */
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th {
+    background:#f8fafc; color:#5a7a9a; padding:9px 10px; text-align:center;
+    font-weight:600; font-size:11px; letter-spacing:0.5px;
+    border-bottom:1px solid #e0e8f0;
+  }
+  td { padding:8px 10px; text-align:center; border-bottom:1px solid #e8eef4; color:#3a5070; font-variant-numeric:tabular-nums; }
+  tr:hover td { background:#f8fafc; }
+  tr.total-row td { background:#e6f7ed; color:#1a8a4a; font-weight:700; border-top:1px solid #b8e0c8; border-bottom:none; }
+  .wan { font-size:10px; color:#6a8a9a; font-weight:400; }
+
+  /* ===== 风险卡片 ===== */
+  .risk-card {
+    display:flex; gap:14px; padding:14px 16px; border-radius:8px; margin-bottom:12px;
+    border:1px solid #e0e8f0; background:#f8fafc;
+  }
+  .risk-card.high { border-left:4px solid #c44; background:rgba(204,68,68,0.06); }
+  .risk-card.mid { border-left:4px solid #d4881a; background:rgba(212,136,26,0.06); }
+  .risk-card.low { border-left:4px solid #1a8a4a; background:rgba(26,138,74,0.06); }
+  .risk-level {
+    flex-shrink:0; width:60px; text-align:center; font-size:12px; font-weight:700;
+    padding:4px 0; border-radius:4px;
+  }
+  .risk-level.high { background:#fce8e8; color:#c44; }
+  .risk-level.mid { background:#fff8e6; color:#d4881a; }
+  .risk-level.low { background:#e6f7ed; color:#1a8a4a; }
+  .risk-body { flex:1; }
+  .risk-title { font-size:13px; font-weight:600; color:#1a2a3a; margin-bottom:4px; }
+  .risk-desc { font-size:12px; color:#5a6a7a; line-height:1.6; }
+  .risk-suggest { font-size:12px; color:#1a5fa8; margin-top:4px; }
+
+  /* ===== 提示框 ===== */
+  .alert-box { display:flex; gap:12px; padding:14px 16px; border-radius:6px; margin-bottom:20px; font-size:13px; line-height:1.8; }
+  .alert-warning { background:#fff8e6; border:1px solid #f0d080; color:#d4881a; }
+  .alert-info { background:#f8fafc; border:1px solid #d0e0f4; color:#1a5fa8; }
+  .alert-icon { font-size:18px; flex-shrink:0; }
+
+  /* ===== 计算步骤 ===== */
+  .calc-steps { display:flex; flex-direction:column; gap:8px; }
+  .calc-step {
+    display:flex; align-items:center; gap:12px;
+    padding:10px 14px; background:#f8fafc; border-radius:6px;
+  }
+  .calc-step:nth-child(odd) { border-left:3px solid #1a5fa8; }
+  .calc-step:nth-child(even) { border-left:3px solid #1a8a4a; }
+  .calc-step .step-num {
+    width:24px; height:24px; background:#d0e0f4; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; color:#1a5fa8; font-weight:700; flex-shrink:0;
+  }
+  .calc-step .step-text { font-size:13px; color:#3a5070; }
+  .calc-step .step-text strong { color:#1a2a3a; }
+  .calc-step .step-val { margin-left:auto; font-size:14px; font-weight:700; color:#d4881a; white-space:nowrap; }
+  .calc-step.highlight { border-left:3px solid #d4881a; background:#fefce8; }
+
+  /* ===== 标签 ===== */
+  .tag-badge { display:inline-block; padding:2px 8px; border-radius:3px; font-size:11px; font-weight:600; }
+  .tag-blue { background:#e8f1fc; color:#1a5fa8; border:1px solid #c0d8f0; }
+  .tag-red { background:#fce8e8; color:#c44; }
+  .tag-green { background:#e6f7ed; color:#1a8a4a; }
+  .tag-yellow { background:#fff8e6; color:#d4881a; }
+  .tag-purple { background:#f4e8fa; color:#8b2fc9; }
+
+  /* ===== 底部状态栏 ===== */
+  .footer-bar {
+    background:#ffffff; border-top:1px solid #e0e8f0;
+    padding:12px 40px; font-size:12px; color:#6a8a9a;
+    display:flex; align-items:center; justify-content:space-between;
+    position:fixed; bottom:0; left:0; right:0; z-index:100;
+  }
+  .footer-bar .check-icons span { margin-right:16px; color:#1a8a4a; }
+
+  @media(max-width:1200px){ .kpi-grid { grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:700px){ .kpi-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<!-- 顶部横幅 -->
+<div class="top-banner">
+  <div>
+    <h1>合同审查报告 <span class="tag">综合税务代理服务合同</span></h1>
+    <div class="meta">合同编号：022702 &middot; 审查日期：2026.07.05 &middot; 数据来源：综合税务代理服务合同(8).docx</div>
+  </div>
+  <div class="status-badge warn">&#9888; 存在1项高危风险</div>
+</div>
+
+<div class="main-wrap">
+
+  <!-- 一眼结论区域 -->
+  <div class="conclusion-box">
+    <h2>&#128202; 一眼结论</h2>
+    <div class="kpi-grid">
+      <div class="kpi-card c1">
+        <div class="kpi-label">合同含税总额</div>
+        <div class="kpi-value">1,800,000.00</div>
+        <div class="kpi-sub">大写"壹万元整"与数字矛盾 <span class="kpi-wan">≈180.0万元</span></div>
+      </div>
+      <div class="kpi-card c2">
+        <div class="kpi-label">印花税额</div>
+        <div class="kpi-value">540.00</div>
+        <div class="kpi-sub">承揽合同 0.3‰ &middot; 1,800,000 × 0.3‰</div>
+      </div>
+      <div class="kpi-card c3">
+        <div class="kpi-label">增值税额</div>
+        <div class="kpi-value">101,886.79</div>
+        <div class="kpi-sub">税率6% &middot; 进项可抵扣 <span class="kpi-wan">≈10.2万元</span></div>
+      </div>
+      <div class="kpi-card c4">
+        <div class="kpi-label">风险项</div>
+        <div class="kpi-value">5</div>
+        <div class="kpi-sub">高危1 &middot; 中危2 &middot; 低危2</div>
+      </div>
+      <div class="kpi-card c5 kpi-wide">
+        <div class="kpi-label">总体评价</div>
+        <div class="kpi-value" style="font-size:16px;">合同金额大写与数字严重矛盾，需修正后方可签订</div>
+        <div class="kpi-break">
+          <div class="kpi-break-row"><span>合同类型</span><span class="b-val">税务代理服务合同（按承揽合同贴花）</span></div>
+          <div class="kpi-break-row"><span>合同期限</span><span class="b-val">第八、九年度（2026.07 — 2027.06 预估）</span></div>
+          <div class="kpi-break-row"><span>甲方</span><span class="b-val">C25广东省蓝芯电子制造股份有限公司</span></div>
+          <div class="kpi-break-row"><span>乙方</span><span class="b-val">C2-BXFZ税务师事务所有限公司</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 基本信息 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>01 &middot; 合同基本信息</h2>
+      <span class="badge">合同编号 022702</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th style="width:20%;">字段</th><th>甲方</th><th>乙方</th></tr>
+        <tr><td>单位名称</td><td>C25广东省蓝芯电子制造股份有限公司</td><td>C2-BXFZ税务师事务所有限公司</td></tr>
+        <tr><td>纳税人识别号</td><td>ZZ1782778463886</td><td>SW1782778450575</td></tr>
+        <tr><td>地址</td><td>敏学楼804</td><td>敏学楼603</td></tr>
+        <tr><td>开户银行</td><td>C2鼎信商业银行</td><td>C2鼎信商业银行</td></tr>
+        <tr><td>银行账号</td><td>202663010141407</td><td>202663092213312</td></tr>
+        <tr><td>授权代表</td><td>连洁慧（CEO）</td><td>萧东锐、陈嘉怡（税务主管）</td></tr>
+        <tr><td>签订日期</td><td colspan="2">2026年7月4日</td></tr>
+        <tr><td>签订地点</td><td colspan="2">敏学楼603</td></tr>
+        <tr><td>合同份数</td><td colspan="2">一式叁份（甲方执贰份，乙方执壹份）</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 02 税务分析 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>02 &middot; 税务分析</h2>
+      <span class="badge">印花税 + 增值税涉税判断</span>
+    </div>
+    <div class="section-body">
+      <div class="calc-steps">
+        <div class="calc-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>合同类型判定</strong>：综合税务代理服务合同 &rarr; 按"承揽合同"或"技术合同"贴花</div>
+          <div class="step-val">承揽合同 0.3‰</div>
+        </div>
+        <div class="calc-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>印花税计算</strong>：合同含税金额 1,800,000.00 × 0.3‰</div>
+          <div class="step-val">540.00 元</div>
+        </div>
+        <div class="calc-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>增值税价税分离</strong>：1,800,000.00 ÷ (1 + 6%) = 1,698,113.21（不含税）</div>
+          <div class="step-val">1,698,113.21 <span class="wan">≈169.8万元</span></div>
+        </div>
+        <div class="calc-step">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>增值税额</strong>：1,800,000.00 - 1,698,113.21 = 101,886.79（乙方开具专票）</div>
+          <div class="step-val">101,886.79 <span class="wan">≈10.2万元</span></div>
+        </div>
+        <div class="calc-step highlight">
+          <div class="step-num">5</div>
+          <div class="step-text"><strong>进项抵扣判断</strong>：税务代理服务费进项可抵扣（非贷款服务、非餐饮娱乐）</div>
+          <div class="step-val" style="color:#1a8a4a;">可抵扣</div>
+        </div>
+      </div>
+      <div class="alert-box alert-info" style="margin-top:14px;">
+        <span class="alert-icon">&#8505;</span>
+        <div>
+          <strong>增值税涉税判断要点：</strong><br>
+          &bull; 乙方为税务师事务所（现代服务业），适用6%增值税税率<br>
+          &bull; 甲方取得增值税专用发票后，进项税额101,886.79元可全额抵扣<br>
+          &bull; 印花税以合同所载金额（含税）为计税依据，税额540元由甲方缴纳<br>
+          &bull; 若国家增值税政策调整税率，以不含税价款1,698,113.21元为基数重新核算
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 条款提取 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>03 &middot; 关键条款提取</h2>
+      <span class="badge">6大类服务 + 违约 + 付款</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th style="width:18%;">条款类别</th><th style="width:15%;">条款编号</th><th>关键内容摘要</th></tr>
+        <tr><td><span class="tag-badge tag-blue">委托事项</span></td><td>第一条</td><td style="text-align:left;">日常纳税申报代理（增值税/附加税费/印花税/企业所得税/个税等全税种）、发票相关代理、企业所得税汇算清缴、涉税资料备案、税务咨询与风险协助</td></tr>
+        <tr><td><span class="tag-badge tag-purple">除外服务</span></td><td>第一条第六项</td><td style="text-align:left;">不含税务稽查全程代理、行政复议/诉讼、出口退税、土增税清算、账务记账、财务审计、关联公司涉税业务</td></tr>
+        <tr><td><span class="tag-badge tag-yellow">服务费用</span></td><td>第三条</td><td style="text-align:left;">含税总额 ¥1,800,000.00（大写"壹万元整"），适用6%增值税，乙方开具增值税专用发票</td></tr>
+        <tr><td><span class="tag-badge tag-green">付款方式</span></td><td>第三条第二项</td><td style="text-align:left;">乙方完整履行全部义务并交付全套档案后30个工作日内，甲方银行转账一次性付清</td></tr>
+        <tr><td><span class="tag-badge tag-red">违约责任</span></td><td>第四条</td><td style="text-align:left;">乙方逾期每日扣减合同总额1%，累计最高扣减10%；逾期超15日甲方可解除合同；服务不达标经催告未整改甲方可单方解除</td></tr>
+        <tr><td><span class="tag-badge tag-blue">争议解决</span></td><td>第六条</td><td style="text-align:left;">优先友好协商，协商不成向合同签订地人民法院提起诉讼</td></tr>
+        <tr><td><span class="tag-badge tag-green">成果交付</span></td><td>第七条</td><td style="text-align:left;">纸质成果一式叁份（甲方贰份乙方壹份），同步提供电子扫描档案；甲方不得擅自修改代理成果</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 04 风险审查 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>04 &middot; 风险审查</h2>
+      <span class="badge">5项风险 &middot; 高1 中2 低2</span>
+    </div>
+    <div class="section-body">
+      <div class="risk-card high">
+        <div class="risk-level high">高</div>
+        <div class="risk-body">
+          <div class="risk-title">&#9888; 合同金额大写与数字严重矛盾</div>
+          <div class="risk-desc">第三条约定"含税总费用为人民币（大写）壹万元整（¥180,0000.00元）"，大写"壹万元整"（10,000元）与阿拉伯数字"1,800,000.00"（180万元）相差180倍，存在重大歧义。</div>
+          <div class="risk-suggest">&#9656; 建议：修正大写为"壹佰捌拾万元整"，确保大写与数字一致后签订。印花税以修正后金额为准。</div>
+        </div>
+      </div>
+
+      <div class="risk-card mid">
+        <div class="risk-level mid">中</div>
+        <div class="risk-body">
+          <div class="risk-title">合同期限表述模糊</div>
+          <div class="risk-desc">合同期限为"第八、九年度"，未明确具体起止日期。仿真实习第八年度通常对应2026年7月—2026年12月，第九年度对应2027年1月—2027年6月，但合同未写明。</div>
+          <div class="risk-suggest">&#9656; 建议：补充明确"自2026年7月1日起至2027年6月30日止"。</div>
+        </div>
+      </div>
+
+      <div class="risk-card mid">
+        <div class="risk-level mid">中</div>
+        <div class="risk-body">
+          <div class="risk-title">违约金条款比例偏高</div>
+          <div class="risk-desc">乙方逾期每日扣减合同总额1%，累计最高10%。按1,800,000元计算，每日扣减18,000元，15日即达270,000元（15%），但合同约定上限10%（180,000元）。日罚率1%折年化365%，显著高于司法实践中支持的违约金标准（通常不超过实际损失的30%）。</div>
+          <div class="risk-suggest">&#9656; 建议：日罚率调整为0.3‰—1‰区间更合理；上限10%可保留。</div>
+        </div>
+      </div>
+
+      <div class="risk-card low">
+        <div class="risk-level low">低</div>
+        <div class="risk-body">
+          <div class="risk-title">缺少服务里程碑时间表</div>
+          <div class="risk-desc">合同约定了服务范围和"按期完成"，但未列出各税种申报的具体截止节点（如增值税半年申报截止日、企业所得税季度预缴截止日等），可能导致"逾期"认定争议。</div>
+          <div class="risk-suggest">&#9656; 建议：附件中增加服务里程碑表，列明各税种申报截止日期。</div>
+        </div>
+      </div>
+
+      <div class="risk-card low">
+        <div class="risk-level low">低</div>
+        <div class="risk-body">
+          <div class="risk-title">争议解决管辖约定不够明确</div>
+          <div class="risk-desc">约定"向合同签订地人民法院提起诉讼"，签订地为"敏学楼603"，该地址在仿真实习环境中可能无法对应真实行政区划，管辖法院认定可能存疑。</div>
+          <div class="risk-suggest">&#9656; 建议：补充"广东省广州市XX区人民法院"等明确的管辖法院全称。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 合同台账 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>05 &middot; 合同台账条目</h2>
+      <span class="badge">标准台账格式</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr>
+          <th>合同编号</th><th>类型</th><th>对方单位</th><th>金额(含税)</th><th>印花税</th><th>签订日</th><th>到期日</th><th>状态</th><th>备注</th>
+        </tr>
+        <tr>
+          <td>022702</td>
+          <td><span class="tag-badge tag-blue">税务代理</span></td>
+          <td>C2-BXFZ税务师事务所</td>
+          <td>1,800,000.00 <span class="wan">≈180万</span></td>
+          <td style="color:#d4881a;">540.00</td>
+          <td>2026-07-04</td>
+          <td>2027-06-30(预估)</td>
+          <td><span class="tag-badge tag-yellow">待修正</span></td>
+          <td style="text-align:left;">金额大写矛盾待修正</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 06 勾稽校验 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>06 &middot; 校验结果</h2>
+      <span class="badge">4项校验</span>
+    </div>
+    <div class="section-body">
+      <div style="padding:12px 16px;background:#f8fafc;border-radius:8px;font-size:13px;line-height:2;color:#3a5070;">
+        <strong style="color:#1a5fa8;">校验项目：</strong><br>
+        &#10003; 印花税率匹配：税务代理服务合同 &rarr; 承揽合同 0.3‰ <span style="color:#1a8a4a;">通过</span><br>
+        &#10003; 增值税价税分离：1,800,000 ÷ 1.06 = 1,698,113.21（不含税）+ 101,886.79（税额）= 1,800,000.00 <span style="color:#1a8a4a;">通过</span><br>
+        &#10005; 合同金额一致性：大写"壹万元整"(10,000) ≠ 数字"1,800,000.00" <span style="color:#c44;">不通过，差异1,790,000元</span><br>
+        &#10003; 进项抵扣判断：税务代理服务非不可抵扣项目，进项可抵扣 <span style="color:#1a8a4a;">通过</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 申报注意事项 -->
+  <div class="alert-box alert-warning" style="margin-top:20px;">
+    <span class="alert-icon">&#9888;</span>
+    <div>
+      <strong>审查注意事项（请务必在签订前确认）：</strong><br>
+      &#9312; <strong>金额修正（高危）</strong>：合同大写"壹万元整"与数字"1,800,000.00"矛盾，必须修正后签订。若以10,000元为准则印花税仅3元，若以1,800,000元为准则印花税540元 &#9888; 此项需人工判断确认<br>
+      &#9313; <strong>印花税缴纳</strong>：以修正后合同金额为计税依据，按0.3‰贴花，由甲方缴纳<br>
+      &#9314; <strong>进项抵扣</strong>：乙方开具6%增值税专用发票，进项税额101,886.79元可全额抵扣<br>
+      &#9315; <strong>合同期限</strong>：建议补充明确起止日期为"2026年7月1日至2027年6月30日"<br>
+      &#9316; <strong>违约金</strong>：日罚率1%偏高，建议调整为0.3‰—1‰
+    </div>
+  </div>
+
+</div><!-- end main-wrap -->
+
+<!-- 底部状态栏 -->
+<div class="footer-bar">
+  <div>摸鱼报表机智能体自动生成 &middot; 2026.07.05 13:25</div>
+  <div class="check-icons"><span>&#10003; 条款提取</span><span>&#10003; 税务计算</span><span>&#10003; 风险识别</span></div>
+  <div style="color:#5a7a9a;font-size:11px;">仅供仿真实习教学使用 &middot; 正式签订前请人工复核</div>
+</div>
+
+</body>
+</html>

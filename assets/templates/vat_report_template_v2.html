@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{COMPANY_NAME}} · 增值税及附加税费申报分析</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+    background:#f5f7fa; color:#1a2a3a; line-height:1.7; padding:0;
+  }
+
+  /* ===== 顶部横幅 ===== */
+  .top-banner {
+    background:linear-gradient(135deg,#1a5fa8 0%,#2978d4 50%,#1a5fa8 100%);
+    border-bottom:1px solid #e0e8f0;
+    padding:20px 40px 16px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .top-banner h1 { font-size:20px; font-weight:600; color:#ffffff; letter-spacing:1px; }
+  .top-banner .tag {
+    display:inline-block; background:rgba(255,255,255,0.2); color:#ffffff;
+    font-size:11px; padding:3px 10px; border-radius:3px; margin-left:12px;
+    vertical-align:middle; border:1px solid rgba(255,255,255,0.3);
+  }
+  .top-banner .meta { font-size:12px; color:#d0e4f8; margin-top:4px; }
+  .top-banner .status-badge {
+    background:rgba(255,255,255,0.2); color:#ffffff; border:1px solid rgba(255,255,255,0.3);
+    padding:6px 16px; border-radius:20px; font-size:12px; font-weight:600;
+  }
+
+  /* ===== 主体 ===== */
+  .main-wrap { max-width:1280px; margin:0 auto; padding:20px 32px 70px; }
+
+  /* ===== 一眼结论区域 ===== */
+  .conclusion-box {
+    background:linear-gradient(135deg,#f5f8fc 0%,#e8f1fc 100%);
+    border:1px solid #c0d8f0; border-left:4px solid #1a5fa8;
+    border-radius:8px; padding:18px 24px; margin-bottom:16px;
+  }
+  .conclusion-box h2 { font-size:14px; color:#1a5fa8; margin-bottom:14px; }
+  .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .kpi-grid .kpi-card { margin-bottom:0; }
+  .kpi-grid .kpi-wide { grid-column:1 / -1; }
+
+  /* ===== 申报提醒（前置） ===== */
+  .alert-box { display:flex; gap:12px; padding:14px 16px; border-radius:6px; margin-bottom:20px; font-size:13px; line-height:1.8; }
+  .alert-warning { background:#fff8e6; border:1px solid #f0d080; color:#d4881a; }
+  .alert-icon { font-size:18px; flex-shrink:0; }
+
+  /* ===== KPI 卡片 ===== */
+  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:16px; }
+  .kpi-card {
+    background:#ffffff; border:1px solid #e0e8f0; border-radius:8px;
+    padding:16px 16px 14px; position:relative; overflow:hidden;
+  }
+  .kpi-card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; }
+  .kpi-card.c1::before { background:#3bade3; }
+  .kpi-card.c2::before { background:#e35353; }
+  .kpi-card.c3::before { background:#5ecba0; }
+  .kpi-card.c4::before { background:#f0c040; }
+  .kpi-card.c5::before { background:#a855f7; }
+  .kpi-label { font-size:11px; color:#5a7a9a; margin-bottom:5px; letter-spacing:0.3px; }
+  .kpi-value { font-size:21px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .kpi-card.c1 .kpi-value { color:#1a5fa8; }
+  .kpi-card.c2 .kpi-value { color:#c44; }
+  .kpi-card.c3 .kpi-value { color:#1a8a4a; }
+  .kpi-card.c4 .kpi-value { color:#d4881a; }
+  .kpi-card.c5 .kpi-value { color:#8b2fc9; }
+  .kpi-sub { font-size:11px; color:#6a8a9a; margin-top:3px; }
+  .kpi-wan { font-size:10px; color:#6a8a9a; font-weight:400; }
+  .kpi-break { margin-top:8px; border-top:1px solid #e0e8f0; padding-top:7px; }
+  .kpi-break-row { display:flex; justify-content:space-between; font-size:11px; color:#5a6a7a; line-height:1.7; }
+  .kpi-break-row .b-val { color:#4a5a6a; font-variant-numeric:tabular-nums; }
+
+  /* ===== 汇总横条 ===== */
+  .summary-bar {
+    background:#f0f4f8;
+    border:1px solid #d0e0f0; border-radius:8px;
+    padding:16px 24px; margin-bottom:24px;
+  }
+  .summary-bar .s-rows { display:flex; flex-direction:column; gap:10px; }
+  .summary-bar .s-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .summary-bar .s-row-main { border-bottom:1px solid #e0e8f0; padding-bottom:10px; }
+  .summary-bar .s-left { display:flex; align-items:center; gap:10px; }
+  .summary-bar .s-icon { font-size:20px; }
+  .summary-bar .s-title { font-size:14px; color:#1a5fa8; font-weight:600; }
+  .summary-bar .s-items { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .summary-bar .s-item { font-size:12px; color:#5a7a9a; }
+  .summary-bar .s-item .v { color:#1a2a3a; font-weight:600; margin-left:3px; font-variant-numeric:tabular-nums; }
+  .summary-bar .s-item .v.c-vat   { color:#c44; }
+  .summary-bar .s-item .v.c-city  { color:#8b2fc9; }
+  .summary-bar .s-item .v.c-edu   { color:#1a5fa8; }
+  .summary-bar .s-item .v.c-local { color:#1a8a4a; }
+  .summary-bar .s-total-box { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .summary-bar .s-total-label { font-size:12px; color:#5a7a9a; }
+  .summary-bar .s-total {
+    font-size:22px; font-weight:700; color:#d4881a;
+    background:#e6f7ed; border:1px solid #b8e0c8; border-radius:6px;
+    padding:7px 20px; font-variant-numeric:tabular-nums;
+  }
+  .summary-bar .s-deadline { font-size:11px; color:#c44; font-weight:600; }
+
+  /* ===== 图表区域 ===== */
+  .chart-section { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+  .chart-box { background:#ffffff; border:1px solid #e0e8f0; border-radius:8px; padding:18px 20px; position:relative; overflow:hidden; }
+  .chart-box h3 { font-size:14px; color:#1a5fa8; margin-bottom:12px; font-weight:600; }
+  .chart-canvas-wrap { height:250px; width:100%; position:relative; overflow:hidden; }
+  .chart-canvas-wrap canvas { width:100% !important; height:100% !important; }
+
+  /* ===== 板块 ===== */
+  .section { background:#ffffff; border:1px solid #e0e8f0; border-radius:8px; margin-bottom:20px; overflow:hidden; }
+  .section-header {
+    background:#f8fafc; padding:11px 20px;
+    border-bottom:1px solid #e0e8f0;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .section-header h2 { font-size:14px; color:#1a5fa8; font-weight:600; margin:0; }
+  .section-header .badge {
+    font-size:11px; padding:2px 8px; border-radius:3px;
+    background:#e8f1fc; color:#5a7a9a; border:1px solid #c0d8f0;
+  }
+  .section-body { padding:16px 20px; }
+
+  /* ===== 表格 ===== */
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th {
+    background:#f8fafc; color:#5a7a9a; padding:9px 10px; text-align:center;
+    font-weight:600; font-size:11px; letter-spacing:0.5px;
+    border-bottom:1px solid #e0e8f0;
+  }
+  td { padding:8px 10px; text-align:center; border-bottom:1px solid #e8eef4; color:#3a5070; font-variant-numeric:tabular-nums; }
+  tr:hover td { background:#f8fafc; }
+  tr.total-row td { background:#e6f7ed; color:#1a8a4a; font-weight:700; border-top:1px solid #b8e0c8; border-bottom:none; }
+  .rate-badge { display:inline-block; padding:1px 6px; border-radius:3px; font-size:11px; font-weight:700; }
+  .rate-13 { background:#fce8e8; color:#c44; }
+  .rate-9  { background:#fff8e6; color:#d4881a; }
+  .rate-6  { background:#e6f7ed; color:#1a8a4a; }
+  .rate-0  { background:#f0f0f0; color:#999; }
+  .red-tag { display:inline-block; background:#fce8e8; color:#c44; padding:1px 5px; border-radius:3px; font-size:10px; margin-right:4px; }
+  .wan { font-size:10px; color:#6a8a9a; font-weight:400; }
+
+  /* ===== 计算步骤 ===== */
+  .calc-steps { display:flex; flex-direction:column; gap:8px; }
+  .calc-step {
+    display:flex; align-items:center; gap:12px;
+    padding:10px 14px; background:#f8fafc; border-radius:6px;
+  }
+  .calc-step:nth-child(odd) { border-left:3px solid #1a5fa8; }
+  .calc-step:nth-child(even) { border-left:3px solid #1a8a4a; }
+  .calc-step .step-num {
+    width:24px; height:24px; background:#d0e0f4; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; color:#1a5fa8; font-weight:700; flex-shrink:0;
+  }
+  .calc-step .step-text { font-size:13px; color:#3a5070; }
+  .calc-step .step-text strong { color:#1a2a3a; }
+  .calc-step .step-val { margin-left:auto; font-size:14px; font-weight:700; color:#d4881a; white-space:nowrap; }
+  .calc-step.highlight { border-left:3px solid #d4881a; background:#fefce8; }
+
+  /* ===== 提示框 ===== */
+  .alert-info    { background:#f8fafc; border:1px solid #d0e0f4; color:#1a5fa8; }
+
+  /* ===== 底部状态栏 ===== */
+  .footer-bar {
+    background:#ffffff; border-top:1px solid #e0e8f0;
+    padding:12px 40px; font-size:12px; color:#6a8a9a;
+    display:flex; align-items:center; justify-content:space-between;
+    position:fixed; bottom:0; left:0; right:0; z-index:100;
+  }
+  .footer-bar .check-icons span { margin-right:16px; color:#1a8a4a; }
+
+  @media(max-width:1200px){ .kpis { grid-template-columns:repeat(3,1fr); } }
+  @media(max-width:1100px){ .summary-bar .s-row { flex-direction:column; align-items:flex-start; } }
+  @media(max-width:700px){ .kpis { grid-template-columns:repeat(2,1fr); } .chart-section { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<!-- 顶部横幅 -->
+<div class="top-banner">
+  <div>
+    <h1>增值税及附加税费申报分析 <span class="tag">{{COMPANY_TAG}}</span></h1>
+    <div class="meta">税款所属期：{{PERIOD_START}} — {{PERIOD_END}} · 申报日期：{{REPORT_DATE}} · 数据来源：62张发票记录 + 增值税纳税申报表</div>
+  </div>
+  <div class="status-badge">&#10003; 三级复核通过</div>
+</div>
+
+<div class="main-wrap">
+
+  <!-- ★一眼结论区域：KPI卡片 -->
+  <div class="conclusion-box">
+    <h2>&#128202; 一眼结论</h2>
+    <div class="kpi-grid">
+      <div class="kpi-card c1">
+        <div class="kpi-label">销售额（不含税）</div>
+        <div class="kpi-value" id="kpi-sales">—</div>
+        <div class="kpi-sub">8张销项发票 &middot; 13% <span class="kpi-wan">≈4,393.6万元</span></div>
+      </div>
+      <div class="kpi-card c2">
+        <div class="kpi-label">销项税额</div>
+        <div class="kpi-value" id="kpi-output">—</div>
+        <div class="kpi-sub">发票注明税额合计 <span class="kpi-wan">≈571.2万元</span></div>
+      </div>
+      <div class="kpi-card c3">
+        <div class="kpi-label">进项税额</div>
+        <div class="kpi-value" id="kpi-input">—</div>
+        <div class="kpi-sub">37张专票+9张其他 <span class="kpi-wan">≈249.6万元</span></div>
+      </div>
+      <div class="kpi-card c4">
+        <div class="kpi-label">应纳增值税</div>
+        <div class="kpi-value" id="kpi-payable">—</div>
+        <div class="kpi-sub">主表栏19 &middot; 税负率7.32% <span class="kpi-wan">≈321.5万元</span></div>
+      </div>
+      <div class="kpi-card c5 kpi-wide">
+        <div class="kpi-label">附加税费（三项合计）</div>
+        <div class="kpi-value" id="kpi-extra">—</div>
+        <div class="kpi-break">
+          <div class="kpi-break-row"><span>城建税 7%</span><span class="b-val" id="bk-city">—</span></div>
+          <div class="kpi-break-row"><span>教育费附加 3%</span><span class="b-val" id="bk-edu">—</span></div>
+          <div class="kpi-break-row"><span>地方教育附加 2%</span><span class="b-val" id="bk-local">—</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <!-- 汇总横条 -->
+  <div class="summary-bar">
+    <div class="s-rows">
+      <div class="s-row s-row-main">
+        <div class="s-left">
+          <div class="s-icon">&#9638;</div>
+          <div class="s-title">增值税</div>
+        </div>
+        <div class="s-items">
+          <div class="s-item">销项税额 <span class="v c-vat" id="s-output">—</span></div>
+          <div class="s-item">进项税额 <span class="v" id="s-input">—</span></div>
+          <div class="s-item">＝ 应纳税额 <span class="v c-vat" id="s-vat">—</span></div>
+        </div>
+      </div>
+      <div class="s-row">
+        <div class="s-left">
+          <div class="s-icon">&#128196;</div>
+          <div class="s-title">附加税费（三项）</div>
+        </div>
+        <div class="s-items">
+          <div class="s-item">城建税 7% <span class="v c-city" id="s-city">—</span></div>
+          <div class="s-item">教育费附加 3% <span class="v c-edu" id="s-edu">—</span></div>
+          <div class="s-item">地方教育附加 2% <span class="v c-local" id="s-local">—</span></div>
+          <div class="s-item" style="font-weight:700;color:#d4881a;">小计 <span class="v" style="color:#d4881a;" id="s-extra">—</span></div>
+        </div>
+      </div>
+      <div class="s-row" style="padding-top:10px;border-top:1px solid #d0e0f0;">
+        <div class="s-total-box">
+          <div class="s-total-label">本期应补（退）税额合计</div>
+          <div class="s-total" id="s-total">—</div>
+          <div class="s-deadline">&#9203; 申报截止：2026.07.31</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图表 -->
+  <div class="chart-section">
+    <div class="chart-box">
+      <h3>&#9638; 增值税及附加税费 结构</h3>
+      <div class="chart-canvas-wrap"><canvas id="chart-bar" width="500" height="220"></canvas></div>
+    </div>
+    <div class="chart-box">
+      <!-- ★优化#5：进项分布图用税额（不是不含税金额） -->
+      <h3>&#9638; 进项税额税率分布（单位：元 · 税额）</h3>
+      <div class="chart-canvas-wrap"><canvas id="chart-pie" width="500" height="220"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ★优化#2：销项税率构成 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>01 · 销项税率构成分析</h2>
+      <span class="badge">按13%/9%/6%分列</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>税率</th><th>不含税销售额</th><th>销项税额</th><th>含税销售额</th><th>发票数</th><th>税额占比</th></tr>
+        <tr><td><span class="rate-badge rate-13">13%</span></td><td>43,935,930.95 <span class="wan">≈4,393.6万</span></td><td style="color:#c44;font-weight:600;">5,711,671.05 <span class="wan">≈571.2万</span></td><td>49,647,602.00 <span class="wan">≈4,964.8万</span></td><td>8</td><td>100.0%</td></tr>
+        <tr><td><span class="rate-badge rate-9">9%</span></td><td>—</td><td>—</td><td>—</td><td>0</td><td>0%</td></tr>
+        <tr><td><span class="rate-badge rate-6">6%</span></td><td>—</td><td>—</td><td>—</td><td>0</td><td>0%</td></tr>
+        <tr class="total-row"><td>合计</td><td>43,935,930.95</td><td>5,711,671.05</td><td>49,647,602.00</td><td>8</td><td>100%</td></tr>
+      </table>
+      <div class="alert-box alert-info" style="margin-top:14px;">
+        <span class="alert-icon">&#8505;</span>
+        <div>本企业为制造企业，全部销售收入适用13%增值税税率，无9%（运输/不动产）或6%（现代服务）税率销售项目。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 销项发票明细 + 价税分离 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>02 · 销项发票明细</h2>
+      <span class="badge">8张销项发票 · 全部13%税率</span>
+    </div>
+    <div class="section-body">
+      <!-- ★优化#1：价税分离明细 -->
+      <table>
+        <tr><th>#</th><th>季度</th><th>购货方</th><th>税率</th><th>含税金额</th><th>价税分离计算</th><th>不含税金额</th><th>销项税额</th></tr>
+        <tr><td>1</td><td>Q1</td><td>云鹏C2</td><td><span class="rate-badge rate-13">13%</span></td><td>765,000.00</td><td>765,000 ÷ 1.13</td><td>676,991.15</td><td style="color:#c44;">88,008.85</td></tr>
+        <tr><td>2</td><td>Q2</td><td>华宏C1</td><td><span class="rate-badge rate-13">13%</span></td><td>1,242,000.00</td><td>1,242,000 ÷ 1.13</td><td>1,099,115.04</td><td style="color:#c44;">142,884.96</td></tr>
+        <tr><td>3</td><td>Q2</td><td>CGN1利氏集团</td><td><span class="rate-badge rate-13">13%</span></td><td>7,308,557.00 <span class="wan">≈730.9万</span></td><td>7,308,557 ÷ 1.13</td><td>6,467,749.56 <span class="wan">≈646.8万</span></td><td style="color:#c44;">840,807.44 <span class="wan">≈84.1万</span></td></tr>
+        <tr><td>4</td><td>Q2</td><td>华宏C2</td><td><span class="rate-badge rate-13">13%</span></td><td>4,037,749.00 <span class="wan">≈403.8万</span></td><td>4,037,749 ÷ 1.13</td><td>3,573,229.20 <span class="wan">≈357.3万</span></td><td style="color:#c44;">464,519.80 <span class="wan">≈46.5万</span></td></tr>
+        <tr><td>5</td><td>Q2</td><td>昌兴C1</td><td><span class="rate-badge rate-13">13%</span></td><td>12,546,600.00 <span class="wan">≈1,254.7万</span></td><td>12,546,600 ÷ 1.13</td><td>11,103,185.83 <span class="wan">≈1,110.3万</span></td><td style="color:#c44;">1,443,414.17 <span class="wan">≈144.3万</span></td></tr>
+        <tr><td>6</td><td>Q2</td><td>昌兴C2</td><td><span class="rate-badge rate-13">13%</span></td><td>1,474,200.00</td><td>1,474,200 ÷ 1.13</td><td>1,304,601.77</td><td style="color:#c44;">169,598.23</td></tr>
+        <tr><td>7</td><td>Q2</td><td>CGN3兴宇贸易</td><td><span class="rate-badge rate-13">13%</span></td><td>14,755,364.00 <span class="wan">≈1,475.5万</span></td><td>14,755,364 ÷ 1.13</td><td>13,057,844.24 <span class="wan">≈1,305.8万</span></td><td style="color:#c44;">1,697,519.76 <span class="wan">≈169.8万</span></td></tr>
+        <tr><td>8</td><td>Q2</td><td>CGN2佳铭科技</td><td><span class="rate-badge rate-13">13%</span></td><td>7,518,132.00 <span class="wan">≈751.8万</span></td><td>7,518,132 ÷ 1.13</td><td>6,653,214.16 <span class="wan">≈665.3万</span></td><td style="color:#c44;">864,917.84 <span class="wan">≈86.5万</span></td></tr>
+        <tr class="total-row"><td colspan="4">合 计</td><td>49,647,602.00</td><td>—</td><td>43,935,930.95</td><td>5,711,671.05</td></tr>
+      </table>
+      <div class="alert-box alert-info" style="margin-top:14px;">
+        <span class="alert-icon">&#8505;</span>
+        <div>验算：不含税销售额 43,935,930.95 × 13% = 5,711,671.02，与发票注明税额合计 5,711,671.05 存在尾差 0.03元，系发票金额税额分别取整所致，申报以发票注明税额为准。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 进项分析 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>03 · 进项税额分析</h2>
+      <span class="badge">37张专票 + 9张其他扣税凭证</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>税率</th><th>类型</th><th>张数</th><th>不含税金额</th><th>进项税额</th><th>主要用途</th></tr>
+        <tr><td><span class="rate-badge rate-13">13%</span></td><td>专票</td><td>6</td><td>14,087,711.90 <span class="wan">≈1,408.8万</span></td><td style="color:#1a8a4a;font-weight:600;">1,824,063.10 <span class="wan">≈182.4万</span></td><td>原材料（C2竖立/C1京华）、设备（C4国盛）</td></tr>
+        <tr><td><span class="rate-badge rate-9">9%</span></td><td>专票</td><td>3</td><td>218,152.41</td><td style="color:#1a8a4a;font-weight:600;">19,633.59</td><td>物流运输服务（CWL2/CWL3，含1张红字冲回）</td></tr>
+        <tr><td><span class="rate-badge rate-6">6%</span></td><td>专票</td><td>28</td><td>10,231,745.26 <span class="wan">≈1,023.2万</span></td><td style="color:#1a8a4a;font-weight:600;">613,904.74 <span class="wan">≈61.4万</span></td><td>现代服务（研发/培训/审计/认证等）</td></tr>
+        <tr style="border-top:1px solid #d0e0f0;"><td colspan="2">专票小计</td><td>37</td><td>24,537,609.57 <span class="wan">≈2,453.8万</span></td><td style="color:#1a8a4a;">2,457,601.43 <span class="wan">≈245.8万</span></td><td>—</td></tr>
+        <tr><td>—</td><td>其他扣税凭证</td><td>9</td><td>1,848,199.82 <span class="wan">≈184.8万</span></td><td style="color:#1a8a4a;">38,830.18</td><td>普通发票（运输/差旅等可抵扣项目）</td></tr>
+        <tr class="total-row"><td colspan="2">进项合计</td><td>46</td><td>26,385,809.39 <span class="wan">≈2,638.6万</span></td><td>2,496,431.61 <span class="wan">≈249.6万</span></td><td>—</td></tr>
+      </table>
+      <div style="margin-top:14px;">
+        <div style="font-size:13px;color:#5a7a9a;margin-bottom:8px;">&#9888; 不可抵扣/已排除发票说明</div>
+        <table style="font-size:12px;">
+          <tr><th>销货方</th><th>发票类型</th><th>金额</th><th>税额</th><th>不抵扣原因</th></tr>
+          <tr><td>CRC2跃点</td><td>普票</td><td>152,591.00</td><td>0.00</td><td>普通发票（免税项目），税额为0</td></tr>
+          <tr><td>CRC2跃点</td><td>普票</td><td>576,249.00（红冲）</td><td>0.00</td><td>红字发票已冲回，不参与抵扣</td></tr>
+          <tr><td>CRC2跃点</td><td>普票(×2)</td><td>152,591.00（已冲红×2）</td><td>0.00</td><td>已冲红发票已排除</td></tr>
+          <tr><td>CWL3小财速运</td><td>专票(红字)</td><td>-75,186.32</td><td>-6,766.68</td><td>红字发票（负数冲减），按净额计入</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ★优化#1：价税分离明细（进项Top发票） -->
+  <div class="section">
+    <div class="section-header">
+      <h2>04 · 价税分离明细（含税 → 不含税反算过程）</h2>
+      <span class="badge">进项发票Top8（按税额排序）</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>#</th><th>销货方</th><th>税率</th><th>含税金额</th><th>计算公式</th><th>不含税金额</th><th>税额</th><th>备注</th></tr>
+        <tr><td>1</td><td>C4国盛设备</td><td><span class="rate-badge rate-13">13%</span></td><td>9,000,000.00 <span class="wan">≈900.0万</span></td><td>9,000,000 ÷ 1.13</td><td>7,971,096.84 <span class="wan">≈797.1万</span></td><td style="color:#1a8a4a;">1,028,903.16 <span class="wan">≈102.9万</span></td><td>动力设备</td></tr>
+        <tr><td>2</td><td>C1京华科技</td><td><span class="rate-badge rate-13">13%</span></td><td>3,411,500.00 <span class="wan">≈341.2万</span></td><td>3,411,500 ÷ 1.13</td><td>3,019,026.56</td><td style="color:#1a8a4a;">392,473.44</td><td>原料+运费</td></tr>
+        <tr><td>3</td><td>C1京华科技</td><td><span class="rate-badge rate-13">13%</span></td><td>2,858,900.00 <span class="wan">≈285.9万</span></td><td>2,858,900 ÷ 1.13</td><td>2,530,000.00</td><td style="color:#1a8a4a;">328,900.00</td><td>第一季度M1、M2</td></tr>
+        <tr><td>4</td><td>广财集团</td><td><span class="rate-badge rate-6">6%</span></td><td>6,701,000.00 <span class="wan">≈670.1万</span></td><td>6,701,000 ÷ 1.06</td><td>6,321,698.11 <span class="wan">≈632.2万</span></td><td style="color:#1a8a4a;">379,301.89</td><td>—</td></tr>
+        <tr><td>5</td><td>广财集团</td><td><span class="rate-badge rate-6">6%</span></td><td>450,000.00</td><td>450,000 ÷ 1.06</td><td>424,528.30</td><td style="color:#1a8a4a;">25,471.70</td><td>p2产品研发费用</td></tr>
+        <tr><td>6</td><td>新闻中心</td><td><span class="rate-badge rate-6">6%</span></td><td>480,000.00</td><td>480,000 ÷ 1.06</td><td>452,830.19</td><td style="color:#1a8a4a;">27,169.81</td><td>公众号推文广告</td></tr>
+        <tr><td>7</td><td>广财集团</td><td><span class="rate-badge rate-6">6%</span></td><td>600,000.00</td><td>600,000 ÷ 1.06</td><td>566,037.74</td><td style="color:#1a8a4a;">33,962.26</td><td>P3产品研发</td></tr>
+        <tr><td>8</td><td>广财集团</td><td><span class="rate-badge rate-6">6%</span></td><td>200,000.00 ×4</td><td>200,000 ÷ 1.06 ×4</td><td>188,679.25 ×4</td><td style="color:#1a8a4a;">11,320.75 ×4</td><td>市场开发(国内/国际各2张)</td></tr>
+      </table>
+      <div style="font-size:12px;color:#5a7a9a;margin-top:10px;">注：以上仅列示Top8代表性发票，全部46张进项发票明细见附表二。红字发票(负数)为冲回原蓝字发票，净额计入抵扣。</div>
+    </div>
+  </div>
+
+  <!-- ★优化#3：完整申报表字段 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>05 · 增值税应纳税额计算（完整申报表字段）</h2>
+      <span class="badge">主表栏11–栏34</span>
+    </div>
+    <div class="section-body">
+      <div class="calc-steps">
+        <div class="calc-step"><div class="step-num">1</div><div class="step-text">销项税额 <strong>（主表栏11）</strong></div><div class="step-val">5,711,671.05 <span class="wan">≈571.2万</span></div></div>
+        <div class="calc-step"><div class="step-num">2</div><div class="step-text">进项税额 <strong>（主表栏12 = 专票2,457,601.43 + 其他38,830.18）</strong></div><div class="step-val">2,496,431.61 <span class="wan">≈249.6万</span></div></div>
+        <div class="calc-step"><div class="step-num">3</div><div class="step-text">上期留抵税额 <strong>（主表栏13）</strong></div><div class="step-val">0.00</div></div>
+        <div class="calc-step"><div class="step-num">4</div><div class="step-text">进项税额转出 <strong>（主表栏14）</strong></div><div class="step-val">0.00 <span style="font-size:11px;color:#d4881a;">招待费11,603.77待确认</span></div></div>
+        <div class="calc-step"><div class="step-num">5</div><div class="step-text">应抵扣税额合计 <strong>（主表栏17 = 栏12+栏13-栏14）</strong></div><div class="step-val">2,496,431.61</div></div>
+        <div class="calc-step"><div class="step-num">6</div><div class="step-text">实际抵扣税额 <strong>（主表栏18 = min(栏17,栏11)）</strong></div><div class="step-val">2,496,431.61</div></div>
+        <div class="calc-step highlight"><div class="step-num">=</div><div class="step-text">应纳税额 <strong>（主表栏19 = 栏11－栏18）</strong></div><div class="step-val" style="color:#c44;font-size:18px;">3,215,239.44 <span class="wan">≈321.5万</span></div></div>
+        <div class="calc-step"><div class="step-num">&#10003;</div><div class="step-text">期末留抵税额 <strong>（主表栏20 = 栏17-栏18）</strong></div><div class="step-val">0.00</div></div>
+        <div class="calc-step highlight"><div class="step-num">&#10003;</div><div class="step-text">应补（退）税额 <strong>（主表栏34 = 栏24-栏28-栏29）</strong></div><div class="step-val" style="color:#c44;font-size:18px;">3,215,239.44 <span class="wan">≈321.5万</span></div></div>
+      </div>
+      <table style="margin-top:16px;">
+        <tr><th>申报表栏目</th><th>金额（元）</th><th>说明</th></tr>
+        <tr><td>栏1 按适用税率计税销售额</td><td>43,935,930.95 <span class="wan">≈4,393.6万</span></td><td>8张销项发票合计</td></tr>
+        <tr><td>栏11 销项税额</td><td style="color:#c44;">5,711,671.05 <span class="wan">≈571.2万</span></td><td>销售额×13%</td></tr>
+        <tr><td>栏12 进项税额</td><td style="color:#1a8a4a;">2,496,431.61 <span class="wan">≈249.6万</span></td><td>37张专票+9张其他扣税凭证</td></tr>
+        <tr><td>栏13 上期留抵税额</td><td>0.00</td><td>第八年期初无留抵</td></tr>
+        <tr><td>栏14 进项税额转出</td><td>0.00</td><td>业务招待费11,603.77元待人工确认</td></tr>
+        <tr><td>栏17 应抵扣税额合计</td><td>2,496,431.61</td><td>栏12+栏13-栏14</td></tr>
+        <tr><td>栏18 实际抵扣税额</td><td>2,496,431.61</td><td>min(栏17,栏11)</td></tr>
+        <tr style="background:#e6f7ed;"><td><strong>栏19 应纳税额</strong></td><td style="color:#c44;font-weight:700;">3,215,239.44 <span class="wan">≈321.5万</span></td><td>栏11-栏18</td></tr>
+        <tr><td>栏20 期末留抵税额</td><td>0.00</td><td>栏17-栏18</td></tr>
+        <tr style="background:#e6f7ed;"><td><strong>栏34 应补（退）税额</strong></td><td style="color:#c44;font-weight:700;">3,215,239.44 <span class="wan">≈321.5万</span></td><td>本期应补缴</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 06 附加税费 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>06 · 附加税费计算（三项独立申报）</h2>
+      <span class="badge">计税依据：增值税应纳税额 3,215,239.44</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>税（费）种</th><th>计税依据</th><th>税率</th><th>应纳税额</th><th>申报表栏目</th></tr>
+        <tr><td>城市维护建设税（市区）</td><td>3,215,239.44 <span class="wan">≈321.5万</span></td><td>7%</td><td style="color:#8b2fc9;font-weight:600;">225,066.76 <span class="wan">≈22.5万</span></td><td>主表栏39 / 附五行10</td></tr>
+        <tr><td>教育费附加</td><td>3,215,239.44</td><td>3%</td><td style="color:#1a5fa8;font-weight:600;">96,457.18</td><td>主表栏40 / 附五行11</td></tr>
+        <tr><td>地方教育附加</td><td>3,215,239.44</td><td>2%</td><td style="color:#1a8a4a;font-weight:600;">64,304.79</td><td>主表栏41 / 附五行12</td></tr>
+        <tr class="total-row"><td>三项合计</td><td>—</td><td>12%</td><td>385,828.73 <span class="wan">≈38.6万</span></td><td>—</td></tr>
+      </table>
+      <div class="alert-box alert-warning" style="margin-top:14px;">
+        <span class="alert-icon">&#9888;</span>
+        <div>本企业为一般纳税人（制造业），不适用"六税两费"减免政策，附加税费按全额计算征收。<br>
+        附加税费三大税种需<strong>分别填写申报表不同栏目</strong>，不可合并申报。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 申报汇总 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>07 · 申报结果汇总</h2>
+      <span class="badge">税费合计 3,601,068.17 元</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>税（费）种</th><th>金额（元）</th><th>申报表栏目</th></tr>
+        <tr><td>增值税 — 按适用税率计税销售额</td><td>43,935,930.95 <span class="wan">≈4,393.6万</span></td><td>主表栏1</td></tr>
+        <tr><td>增值税 — 销项税额</td><td style="color:#c44;">5,711,671.05 <span class="wan">≈571.2万</span></td><td>主表栏11</td></tr>
+        <tr><td>增值税 — 进项税额</td><td style="color:#1a8a4a;">2,496,431.61 <span class="wan">≈249.6万</span></td><td>主表栏12</td></tr>
+        <tr><td>增值税 — 应纳（补）税额</td><td style="color:#c44;font-weight:700;">3,215,239.44 <span class="wan">≈321.5万</span></td><td>主表栏19/24/34</td></tr>
+        <tr style="border-top:1px solid #d0e0f0;"><td style="border-top:1px solid #d0e0f0;">附加 — 城市维护建设税</td><td style="border-top:1px solid #d0e0f0;color:#8b2fc9;">225,066.76 <span class="wan">≈22.5万</span></td><td>附五行10</td></tr>
+        <tr><td>附加 — 教育费附加</td><td style="color:#1a5fa8;">96,457.18</td><td>附五行11</td></tr>
+        <tr><td>附加 — 地方教育附加</td><td style="color:#1a8a4a;">64,304.79</td><td>附五行12</td></tr>
+        <tr style="background:#e6f7ed;"><td><strong>税费合计（本期应补退税额）</strong></td><td style="color:#d4881a;font-weight:700;font-size:15px;">3,601,068.17 <span class="wan">≈360.1万</span></td><td>—</td></tr>
+      </table>
+      <div style="margin-top:16px;padding:12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#5a7a9a;">
+        <strong style="color:#1a5fa8;">勾稽校验：</strong><br>
+        &#10003; 销项税额 = 不含税销售额 × 13% = 43,935,930.95 × 13% = 5,711,671.02 ≈ 5,711,671.05（尾差0.03元）<br>
+        &#10003; 应纳税额 = 销项 - 实际抵扣 = 5,711,671.05 - 2,496,431.61 = 3,215,239.44<br>
+        &#10003; 附加税费 = 应纳增值税 × 12% = 3,215,239.44 × 12% = 385,828.73<br>
+        &#10003; 税费合计 = 增值税 + 附加 = 3,215,239.44 + 385,828.73 = 3,601,068.17<br>
+        &#10003; 税负率 = 应纳增值税 / 不含税销售额 = 3,215,239.44 / 43,935,930.95 = 7.32%
+      </div>
+    </div>
+  </div>
+
+  <!-- 申报注意事项 -->
+  <div class="alert-box alert-warning" style="margin-top:20px;">
+    <span class="alert-icon">&#9888;</span>
+    <div>
+      <strong>申报注意事项（请务必在申报前确认）：</strong><br>
+      &#9312; <strong>业务招待费进项待确认</strong>：发票 FP202607021540(税额4,245.28元)、FP202607021541(税额7,358.49元)标注为"业务招待费"，若含餐饮服务则进项不可抵扣，需做进项转出 11,603.77元 &#9888; 此项需人工判断确认<br>
+      &#9313; <strong>红字/冲红发票</strong>：本期4张已冲红发票已排除；1张红字专票(税额-6,766.68元)按净额计入抵扣<br>
+      &#9314; <strong>0%税率发票</strong>：CRC2跃点人才交流中心开具的招聘费为免税项目（普通发票），税额为0，不影响进项抵扣<br>
+      &#9315; <strong>申报截止</strong>：半年申报截止 2026年7月31日，逾期将产生滞纳金（每日万分之五）<br>
+      &#9316; <strong>附加税费</strong>：以实缴增值税3,215,239.44元为计税基础，城建税7%、教育费附加3%、地方教育附加2%，三项独立申报
+    </div>
+  </div>
+
+</div><!-- end main-wrap -->
+
+<!-- 底部状态栏 -->
+<div class="footer-bar">
+  <div>摸鱼报表机智能体自动生成 · {{REPORT_DATE}} 13:10</div>
+  <div class="check-icons"><span>&#10003; 表内勾稽</span><span>&#10003; 表间勾稽</span><span>&#10003; 业务合理性</span></div>
+  <div style="color:#5a7a9a;font-size:11px;">仅供仿真实习教学使用 · 正式申报前请人工复核</div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+window.addEventListener('load', function(){
+  function animNum(el, target) {
+    if(!el) return;
+    let c=0, step=Math.ceil(target/60), t=setInterval(()=>{
+      c+=step; if(c>=target){c=target;clearInterval(t);}
+      el.textContent=c.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+    },16);
+  }
+
+  animNum(document.getElementById('kpi-sales'),  43935930.95);
+  animNum(document.getElementById('kpi-output'), 5711671.05);
+  animNum(document.getElementById('kpi-input'),   2496431.61);
+  animNum(document.getElementById('kpi-payable'), 3215239.44);
+  animNum(document.getElementById('kpi-extra'),   385828.73);
+
+  animNum(document.getElementById('bk-city'),  225066.76);
+  animNum(document.getElementById('bk-edu'),    96457.18);
+  animNum(document.getElementById('bk-local'),  64304.79);
+
+  setTimeout(()=>{
+    animNum(document.getElementById('s-output'), 5711671.05);
+    animNum(document.getElementById('s-input'),  2496431.61);
+    animNum(document.getElementById('s-vat'),    3215239.44);
+    animNum(document.getElementById('s-city'),   225066.76);
+    animNum(document.getElementById('s-edu'),     96457.18);
+    animNum(document.getElementById('s-local'),   64304.79);
+    animNum(document.getElementById('s-extra'),   385828.73);
+    animNum(document.getElementById('s-total'),  3601068.17);
+  },400);
+
+  // 柱状图
+  new Chart(document.getElementById('chart-bar'), {
+    type:'bar',
+    data:{
+      labels:['销项税额','进项税额','应纳增值税','附加税费'],
+      datasets:[{
+        data:[5711671.05,2496431.61,3215239.44,385828.73],
+        backgroundColor:['#e35353','#5ecba0','#f0c040','#a855f7'],
+        borderRadius:4, borderSkipped:false
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:true,
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          backgroundColor:'#1a2a3a',borderColor:'#d0e0f0',borderWidth:1,
+          titleColor:'#e0e6ed',bodyColor:'#d0d8e0',
+          callbacks:{ label:ctx=>'¥'+ctx.parsed.y.toLocaleString('zh-CN',{minimumFractionDigits:2}) }
+        }
+      },
+      scales:{
+        x:{ ticks:{color:'#5a7a9a',font:{size:11}}, grid:{color:'#e0e8f0'} },
+        y:{ ticks:{color:'#5a7a9a',font:{size:11},callback:v=>'¥'+(v/10000).toFixed(0)+'万'}, grid:{color:'#e0e8f0'} }
+      }
+    }
+  });
+
+  // 环形图：进项税额税率分布（★优化#5：用税额）
+  new Chart(document.getElementById('chart-pie'), {
+    type:'doughnut',
+    data:{
+      labels:['13% 货物/设备（税额）','9% 运输服务（税额）','6% 现代服务（税额）','其他扣税凭证（税额）'],
+      datasets:[{
+        data:[1824063.10,19633.59,613904.74,38830.18],
+        backgroundColor:['#e35353','#f0c040','#5ecba0','#a855f7'],
+        borderColor:'#e0e8f0', borderWidth:3
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:true, cutout:'55%',
+      plugins:{
+        legend:{ position:'bottom', labels:{color:'#6a8ca8',font:{size:11},padding:12,usePointStyle:true,pointStyleWidth:8} },
+        tooltip:{
+          backgroundColor:'#1a2a3a',borderColor:'#d0e0f0',borderWidth:1,
+          titleColor:'#e0e6ed',bodyColor:'#d0d8e0',
+          callbacks:{
+            label:ctx=>{
+              const total=2496431.61, pct=(ctx.parsed*100/total).toFixed(1);
+              return ctx.label+'：¥'+ctx.parsed.toLocaleString('zh-CN',{minimumFractionDigits:2})+'（'+pct+'%）';
+            }
+          }
+        }
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>

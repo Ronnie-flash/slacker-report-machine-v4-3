@@ -1,0 +1,122 @@
+{
+  "name": "slacker-report-machine-v4-3",
+  "version": "4.3.0",
+  "description": "Multi-agent fiscal-tax system with 1 dispatch + 3 domain specialists (Accounting/Tax/Reporting) working in parallel with knowledge-domain isolation and cross-domain verification.",
+  "agents": [
+    "./agents/slacker-report-machine-v4-3.md",
+    "./agents/v43-accounting-specialist.md",
+    "./agents/v43-tax-specialist.md",
+    "./agents/v43-reporting-specialist.md"
+  ],
+  "expertType": "team",
+  "agentName": "slacker-report-machine-v4-3",
+  "teamInfo": {
+    "leadAgent": "slacker-report-machine-v4-3",
+    "memberAgents": [
+      "v43-accounting-specialist",
+      "v43-tax-specialist",
+      "v43-reporting-specialist"
+    ]
+  },
+  "displayName": {
+    "en": "Slacker Report Machine V4.3",
+    "zh": "摸鱼报表机 V4.3"
+  },
+  "profession": {
+    "en": "Slacker Report Machine V4.3",
+    "zh": "摸鱼报表机 V4.3"
+  },
+  "displayDescription": {
+    "en": "Multi-agent fiscal-tax collaboration system. Dispatch agent assigns tasks to three domain specialists — accounting, tax, and reporting — in parallel, with cross-domain verification.",
+    "zh": "多Agent财会税务团队。Dispatch调度记账、报税、报表三位专家并行处理，自动跨域勾稽合并。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "08-FinanceInvestment",
+  "defaultInitPrompt": {
+    "zh": "你好，我是摸鱼报表机V4.3，一个多Agent协作的财会税务助手。你可以把记账、报税、合同审查、财报分析等任务直接交给我，我会自动分配给我的三位专业Agent并行处理。",
+    "en": "Hi, I'm Slacker Report Machine V4.3, a multi-agent fiscal-tax assistant. Hand me your bookkeeping, tax filing, contract review, or financial analysis tasks — I'll dispatch them to my three specialist agents working in parallel."
+  },
+  "plugin": "slacker-report-machine-v4-3",
+  "tags": [
+    {
+      "en": "Finance & Tax",
+      "zh": "财会税务"
+    },
+    {
+      "en": "Multi-Agent",
+      "zh": "多Agent协作"
+    },
+    {
+      "en": "Automation",
+      "zh": "报表自动化"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Record these 10 invoices and file VAT for all three companies",
+      "zh": "你好，我是摸鱼报表机V4.3，一个多Agent协作的财会税务助手。你可以把记账、报税、合同审查、财报分析等任务直接交给我，我会自动分配给我的三位专业Agent并行处理。"
+    },
+    {
+      "en": "Review this contract and calculate stamp duty",
+      "zh": "审查这份合同并计算印花税"
+    },
+    {
+      "en": "Generate monthly financial analysis report",
+      "zh": "生成这个月的财报分析"
+    }
+  ],
+  "members": [
+    {
+      "id": "slacker-report-machine-v4-3",
+      "displayName": {
+        "en": "Dispatch Agent",
+        "zh": "主调度"
+      },
+      "profession": {
+        "en": "Fiscal-Tax Dispatch Coordinator",
+        "zh": "财会税务专业团队调度员Jokebear"
+      },
+      "avatar": "avatars/expert.png",
+      "role": "lead"
+    },
+    {
+      "id": "v43-accounting-specialist",
+      "displayName": {
+        "en": "Accounting Specialist",
+        "zh": "记账月结专家"
+      },
+      "profession": {
+        "en": "Accounting & Closing Specialist",
+        "zh": "记账月结专家吉伊"
+      },
+      "avatar": "avatars/accounting.jpg",
+      "role": "member"
+    },
+    {
+      "id": "v43-tax-specialist",
+      "displayName": {
+        "en": "Tax Specialist",
+        "zh": "报税专家"
+      },
+      "profession": {
+        "en": "Tax Filing Specialist",
+        "zh": "税务申报专家乌萨奇"
+      },
+      "avatar": "avatars/tax.jpg",
+      "role": "member"
+    },
+    {
+      "id": "v43-reporting-specialist",
+      "displayName": {
+        "en": "Reporting Specialist",
+        "zh": "报表分析专家"
+      },
+      "profession": {
+        "en": "Reporting & Analysis Specialist",
+        "zh": "报表与分析专家小八"
+      },
+      "avatar": "avatars/reporting.jpg",
+      "role": "member"
+    }
+  ]
+}
